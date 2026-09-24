@@ -33,12 +33,7 @@ class Producto extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'nombre',
-        'descripcion',
-        'id_categoria',
-        'imagen',
-        'estado',
-        'id_usuario',
+        
     ];
 
     // ============================================================

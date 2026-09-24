@@ -1,11 +1,11 @@
  Módulo de Clientes — Vista del Administrador
 
-**Archivos involucrados:**
-- Vista: `resources/views/vista_admin/clientes.blade.php`
-- Controlador: `app/Http/Controllers/ClienteController.php`
-- Modelo: `app/Models/cliente.php`
-- Layout: `resources/views/layouts/dashboard.blade.php`
-- Rutas: `routes/web.php`
+Archivos involucrados:
+- Vista: resources/views/vista_admin/clientes.blade.php
+- Controlador: app/Http/Controllers/ClienteController.php
+- Modelo: app/Models/cliente.php
+- Layout: resources/views/layouts/dashboard.blade.php
+- Rutas: routes/web.php
 
 ---
 
