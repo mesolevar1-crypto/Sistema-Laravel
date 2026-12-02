@@ -53,15 +53,16 @@ Route::post('/registro', [UsuarioController::class, 'registrar'])->name('registr
 // Panel de Inicio (KPIs): va directo a la vista, sin controlador.
 // La vista llama internamente a App\Models\Inicio.
 Route::get('/admin', fn () => view('vista_admin.inicio'))
-    ->middleware(['auth'])
+    ->middleware(['auth', 'role:Administrador'])
     ->name('inicio.index');
 
-Route::get('/admin/usuarios', [AdminUsuarioController::class, 'index'])->name('admin.usuarios');
-
-Route::post('/admin/usuarios', [AdminUsuarioController::class, 'crear'])->name('admin.usuarios.crear');
-Route::post('/admin/usuarios/{id}/toggle', [AdminUsuarioController::class, 'toggleEstado'])->name('admin.usuarios.toggle');
-Route::post('/admin/usuarios/{id}/editar', [AdminUsuarioController::class, 'editar'])->name('admin.usuarios.editar');
-Route::delete('/admin/usuarios/{id}', [AdminUsuarioController::class, 'eliminar'])->name('admin.usuarios.eliminar');
+Route::middleware(['auth', 'role:Administrador'])->group(function () {
+    Route::get('/admin/usuarios', [AdminUsuarioController::class, 'index'])->name('admin.usuarios');
+    Route::post('/admin/usuarios', [AdminUsuarioController::class, 'crear'])->name('admin.usuarios.crear');
+    Route::post('/admin/usuarios/{id}/toggle', [AdminUsuarioController::class, 'toggleEstado'])->name('admin.usuarios.toggle');
+    Route::post('/admin/usuarios/{id}/editar', [AdminUsuarioController::class, 'editar'])->name('admin.usuarios.editar');
+    Route::delete('/admin/usuarios/{id}', [AdminUsuarioController::class, 'eliminar'])->name('admin.usuarios.eliminar');
+});
 
 /*
 |--------------------------------------------------------------------------
@@ -70,7 +71,7 @@ Route::delete('/admin/usuarios/{id}', [AdminUsuarioController::class, 'eliminar'
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'role:Administrador'])->group(function () {
     Route::get('/admin/clientes', [ClienteController::class, 'index'])->name('admin.clientes');
     Route::post('/admin/clientes', [ClienteController::class, 'store'])->name('admin.clientes.store');
     Route::post('/admin/clientes/{id}/editar', [ClienteController::class, 'update'])->name('admin.clientes.update');
@@ -85,7 +86,7 @@ Route::middleware(['auth'])->group(function () {
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'role:Administrador'])->group(function () {
     Route::get('/admin/proveedores', [ProveedorController::class, 'index'])->name('admin.proveedores');
     Route::post('/admin/proveedores', [ProveedorController::class, 'store'])->name('admin.proveedores.store');
     Route::post('/admin/proveedores/{id}/editar', [ProveedorController::class, 'update'])->name('admin.proveedores.update');
@@ -105,7 +106,7 @@ Route::get('/proveedores', fn () => redirect()->route('admin.proveedores'))->nam
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'role:Administrador'])->group(function () {
     Route::get('/admin/compras', [CompraController::class, 'index'])->name('admin.compras');
     Route::post('/admin/compras', [CompraController::class, 'store'])->name('admin.compras.store');
     Route::get('/admin/compras/{id}/detalle', [CompraController::class, 'detalle'])->name('admin.compras.detalle');
@@ -123,7 +124,7 @@ Route::get('/compras', fn () => redirect()->route('admin.compras'))->name('compr
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'role:Administrador'])->group(function () {
     Route::get('/admin/inventario', [InventarioController::class, 'index'])->name('admin.inventario');
     Route::post('/admin/inventario/{id}/actualizar', [InventarioController::class, 'actualizar'])->name('admin.inventario.actualizar');
 });
@@ -139,7 +140,7 @@ Route::get('/inventario', fn () => redirect()->route('admin.inventario'))->name(
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'role:Administrador'])->group(function () {
     Route::get('/admin/productos', [ProductoController::class, 'index'])->name('admin.productos');
     Route::post('/admin/productos', [ProductoController::class, 'store'])->name('admin.productos.store');
     Route::post('/admin/productos/{id}/editar', [ProductoController::class, 'update'])->name('admin.productos.update');
@@ -162,7 +163,7 @@ Route::get('/productos', fn () => redirect()->route('admin.productos'))->name('p
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'role:Administrador'])->group(function () {
     Route::get('/admin/ventas', [VentaController::class, 'index'])->name('admin.ventas');
     Route::post('/admin/ventas', [VentaController::class, 'store'])->name('admin.ventas.store');
     Route::get('/admin/ventas/{id}/detalle', [VentaController::class, 'detalle'])->name('admin.ventas.detalle');
@@ -186,7 +187,7 @@ Route::get('/ventas', fn () => redirect()->route('admin.ventas'))->name('ventas.
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'role:Administrador'])->group(function () {
 
     // ── Índice: KPIs generales ──
     Route::get('/admin/reportes', function () {

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1950" viewBox="0 0 1700 1950">
+  <rect width="1700" height="1950" fill="#141414"/>
+  <rect width="1700" height="94" fill="#1e1e1e"/>
+  <circle cx="34" cy="47" r="8" fill="#e06c75"/>
+  <circle cx="62" cy="47" r="8" fill="#e5c07b"/>
+  <circle cx="90" cy="47" r="8" fill="#98c379"/>
+  <text x="850" y="58" text-anchor="middle" fill="#e7e7e7" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600">Flutter: misma estructura funcional del proyecto actual</text>
+  <text x="55" y="130" fill="#a9b7c6" font-family="Segoe UI, Arial, sans-serif" font-size="17">Se conservan los módulos y nombres base del Laravel; las vistas pasan a pantallas Dart.</text>
+  <text x="55" y="169" fill="#d6b98c" font-family="Consolas, 'Courier New', monospace" font-size="19" font-weight="600">sistema_flutter/</text>
+  <text x="55" y="207" font-family="Consolas, 'Courier New', monospace" font-size="15.5" xml:space="preserve">
+    <tspan x="55" dy="0" fill="#e6c07b">├── lib/</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   ├── main.dart</tspan>
+    <tspan x="55" dy="24" fill="#e6c07b">│   ├── config/</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── app_theme.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   └── routes.dart</tspan>
+    <tspan x="55" dy="24" fill="#e6c07b">│   ├── data/</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   └── api_service.dart</tspan>
+    <tspan x="55" dy="24" fill="#e6c07b">│   ├── models/</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── cliente_model.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── compra_model.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── inicio_model.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── inventario_model.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── persona_model.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── producto_model.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── proveedor_model.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── reporte_model.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── rol_model.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── user_model.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   └── usuario_model.dart</tspan>
+    <tspan x="55" dy="24" fill="#e6c07b">│   ├── controllers/</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── admin_usuario_controller.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── auth_controller.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── cliente_controller.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── compra_controller.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── controller.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── inventario_controller.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── producto_controller.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── proveedor_controller.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   ├── usuario_controller.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   └── venta_controller.dart</tspan>
+    <tspan x="55" dy="24" fill="#e6c07b">│   ├── providers/</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│   │   └── app_service_provider.dart</tspan>
+    <tspan x="55" dy="24" fill="#e6c07b">│   └── screens/</tspan>
+    <tspan x="55" dy="24" fill="#e6c07b">│       ├── autenticacion/</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── login.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   └── registre.dart</tspan>
+    <tspan x="55" dy="24" fill="#e6c07b">│       ├── dashboard/</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── admin.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── proximamente.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   └── vendedor.dart</tspan>
+    <tspan x="55" dy="24" fill="#e6c07b">│       ├── layouts/</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── dashboard.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── footer.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── header.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── sidebar.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── sidebar_vendedor.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   └── stock_alerta.dart</tspan>
+    <tspan x="55" dy="24" fill="#e6c07b">│       ├── vista_admin/</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── clientes.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── compras.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── comprobante_pdf.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── factura.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── inicio.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── inventario.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── productos.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── proveedores.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── reporte.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── reporte_compras.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── reporte_inventario.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   ├── reporte_ventas.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│       │   └── ventas.dart</tspan>
+    <tspan x="55" dy="24" fill="#e6c07b">│       └── vista_vendedor/</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│           ├── clientes.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│           ├── factura.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│           ├── inventario.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│           ├── productos.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│           ├── reporte_ventas.dart</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">│           └── ventas.dart</tspan>
+    <tspan x="55" dy="24" fill="#e6c07b">├── assets/</tspan>
+    <tspan x="55" dy="24" fill="#e6c07b">├── test/</tspan>
+    <tspan x="55" dy="24" fill="#d8d8d8">└── pubspec.yaml</tspan>
+  </text>
+</svg>

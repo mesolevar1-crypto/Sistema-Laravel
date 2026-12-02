@@ -283,9 +283,8 @@
             </button>
         </div>
 
-        <form action="{{ route('admin.productos.store') }}" method="GET" enctype="multipart/form-data" class="p-7 space-y-5">
-            
-
+        <form action="{{ route('admin.productos.store') }}" method="POST" enctype="multipart/form-data" class="p-7 space-y-5">
+        @csrf
             <div>
                 <label class="block text-sm font-bold mb-1.5">Nombre del Producto *</label>
                 <input type="text" name="nombre" required class="ventanet-input w-full px-4 py-2.5" placeholder="Ej. Manzana Roja">

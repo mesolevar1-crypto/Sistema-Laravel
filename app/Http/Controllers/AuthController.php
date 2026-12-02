@@ -128,7 +128,7 @@ class AuthController extends Controller
         // REDIRECCIÓN SEGÚN ROL
         // =====================================================
 
-        if ((int) $usuario->id_rol === 1) {
+        if ($usuario->rol?->nombre === 'Administrador') {
 
             // ROL 1 = ADMINISTRADOR
             return redirect()->route('inicio.index');

@@ -82,21 +82,10 @@ class UsuarioController extends Controller
             ]);
 
             // =================================================
-            // ROL PREDETERMINADO
-            // =================================================
-            // El registro público SIEMPRE tendrá rol 1
-            // =================================================
+            // El registro público siempre asigna el rol Vendedor.
+            $rolVendedor = Rol::where('nombre', 'Vendedor')->first();
 
-            $idRol = 1;
-
-            // Verificar que exista el rol 1
-
-            $rolExiste = Rol::where(
-                'id_rol',
-                $idRol
-            )->exists();
-
-            if (!$rolExiste) {
+            if (!$rolVendedor) {
 
                 DB::rollBack();
 
@@ -104,7 +93,7 @@ class UsuarioController extends Controller
                     ->with('registro_alert', [
                         'icon' => 'error',
                         'title' => 'Error',
-                        'text' => 'El rol 1 no existe en la base de datos.',
+                        'text' => 'El rol Vendedor no está configurado.',
                     ])
                     ->withInput();
             }
@@ -118,7 +107,7 @@ class UsuarioController extends Controller
                     $request->password
                 ),
                 'id_persona' => $persona->id_persona,
-                'id_rol' => 1,
+                'id_rol' => $rolVendedor->id_rol,
                 'estado' => 1,
             ]);
 
